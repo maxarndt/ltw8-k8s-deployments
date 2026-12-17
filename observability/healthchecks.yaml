@@ -15,13 +15,13 @@ spec:
     spec:
       containers:
         - name: healthchecks
-          image: busybox
+          image: curlimages/curl:8.24.0
           command:
             - /bin/sh
             - -c
             - |
               while true; do
-                wget -q -O /dev/null https://hc-ping.com/69073593-7e23-4781-82df-4271e90b3be1
+                curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/69073593-7e23-4781-82df-4271e90b3be1
                 sleep 300
               done
           resources:
